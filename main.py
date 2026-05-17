@@ -15,7 +15,7 @@ response = requests.get(URL, headers=headers)
 # Передаем HTML-код в BeautifulSoup
 soup = BeautifulSoup(response.text, features='lxml')
 
-# Находим все статьи через CSS-селектор
+# Находим все статьи
 articles_list = soup.select('article')
 
 # Перебираем каждую статью
@@ -49,9 +49,8 @@ for article in articles_list:
     # Объединяем превью-информацию для поиска
     full_preview_info = f"{title} {preview_text}".lower()
 
-    # 4. Проверяем наличие ключевых слов
+    # 4. Проверяем наличие ключевых слов и выводим в консоль
     for keyword in KEYWORDS:
         if keyword.lower() in full_preview_info:
-            # Выводим в консоль строго по формату задания
             print(f"{date} – {title} – {link}")
             break
